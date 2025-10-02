@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>User Dashboard - Tech Expo</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container" id="app">
+        <header>
+            <div style="display:flex;gap:12px;align-items:center">
+                <h1>User Dashboard</h1>
+                <small style="color:var(--muted)"> - JSONPlaceholder demo</small>
+            </div>
+
+            <div class="controls">
+                <input id="search" type="text" placeholder="Search by name or email" />
+                <button id="toggleTheme" class="ghost">Dark</button>
+                <button id="showAddForm">+ Add User</button>
+            </div>
+        </header>
+
+        <div id="statusArea"></div>
+
+        <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+                <div><strong id="totalCount">Users: 0</strong></div>
+                <div style="color:var(--muted);font-size:13px">Showing <span id="rangeText">0</span></div>
+            </div>
+
+            <div class="table-wrap">
+                <table aria-live="polite">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Company</th>
+                        </tr>
+                    </thead>
+                    <tbody id="userTableBody">
+                        <!-- rows injected -->
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="pagination" id="pagination"></div>
+
+            <div id="details"></div>
+        </div>
+
+        <!-- Add User Form -->
+        <div id="addFormCard" class="card" style="display:none">
+            <h3>Add User (fake POST)</h3>
+            <form id="addUserForm">
+                <div class="form-row">
+                    <input name="name" placeholder="Full name" required />
+                    <input name="email" type="email" placeholder="Email" required />
+                </div>
+                <div class="form-row">
+                    <input name="company" placeholder="Company name" />
+                    <input name="phone" placeholder="Phone" />
+                </div>
+                <div class="form-row">
+                    <input name="website" placeholder="Website" />
+                    <input name="street" placeholder="Street" />
+                </div>
+                <div class="form-row">
+                    <input name="city" placeholder="City" />
+                    <div style="display:flex;gap:8px">
+                        <button type="submit">Save</button>
+                        <button id="cancelAdd" type="button" class="ghost">Cancel</button>
+                    </div>
+                </div>
+                <div style="margin-top:8px;font-size:13px;color:var(--muted)">Note: server is fake — we POST to
+                    JSONPlaceholder and add locally.</div>
+            </form>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
